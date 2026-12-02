@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<title>SecureAttend – Student Attendance Management</title>
+<meta name="description" content="Secure, simple student attendance: lecturers open a class, students check in with a short-lived code, everyone sees accurate records.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<a class="skip" href="#top">Skip to content</a>
+<header><div class="bar"><a class="brand" data-ic="shield" href="#top">SecureAttend</a>
+<button id="burger" class="hbtn" aria-label="Menu" aria-controls="nav" aria-expanded="false" data-ic="menu"><span>Menu</span></button>
+<nav id="nav" aria-label="Main"><a href="#how">How it works</a><a href="#roles">Who it's for</a><a href="#security">Security</a><a href="#faq">FAQ</a><a href="privacy.html">Privacy</a><a href="app.html#/login">Log in</a><a href="app.html#/register" class="cta">Create account</a></nav>
+<button id="theme" class="hbtn t" aria-label="Toggle theme">Dark</button></div></header>
+
+<main id="top" tabindex="-1">
+<section class="hero"><h1>Attendance that's fast for students and hard to fake.</h1>
+<p>SecureAttend replaces paper registers and shared spreadsheets. A lecturer opens a class, students check in with a short-lived code, and everyone sees accurate, protected records, with early warnings before attendance becomes a problem.</p>
+<a class="btn" href="app.html#/register">Create a student account</a> <a class="btn ghost" href="app.html#/login">Log in</a> <a class="btn ghost" href="#how">See how it works</a></section>
+
+<section id="how"><h2>How it works</h2>
+<div class="grid">
+<div class="card"><span class="step">1</span><h3>Lecturer opens a class</h3><p class="mut">Pick the course and a time window. A random 6-digit code is generated and shown on the lecturer's screen.</p></div>
+<div class="card"><span class="step">2</span><h3>Students check in</h3><p class="mut">Enrolled students enter the code from their phone or laptop. It only works for that class, and only until it expires.</p></div>
+<div class="card"><span class="step">3</span><h3>Records update instantly</h3><p class="mut">The roster fills in live. Lecturers can correct entries, review excuse requests and export a report.</p></div>
+</div></section>
+
+<section id="roles"><h2>Built for every role</h2>
+<div class="grid">
+<div class="card"><h3 data-ic="student">Students</h3><ul><li>Check in with a code</li><li>See your rate for every course</li><li>Get a warning below 75%</li><li>Request an excuse for a missed class</li></ul></div>
+<div class="card"><h3 data-ic="lecturer">Lecturers</h3><ul><li>Open and close class sessions</li><li>Live roster with manual corrections</li><li>Approve or reject excuses</li><li>Course reports and CSV export</li></ul></div>
+<div class="card"><h3 data-ic="admin">Administrators</h3><ul><li>Manage users, roles and courses</li><li>Disable or unlock accounts</li><li>Full audit log of sensitive actions</li><li>Safeguards against removing the last admin</li></ul></div>
+</div></section>
+
+<section id="security"><h2>Security you can verify</h2>
+<div class="card two">
+<ul class="flags">
+<li><b>Salted password hashing</b>: PBKDF2-SHA256, 150,000 iterations, unique salt per user.</li>
+<li><b>Role-based access</b>: student, lecturer and admin permissions are checked on every page and every action.</li>
+<li><b>Short-lived check-in codes</b>: cryptographically random, expire automatically, wrong guesses are rate-limited.</li>
+<li><b>Records stay private</b>: students only ever see their own attendance; lecturers only see their own courses.</li>
+</ul>
+<div><ul class="flags">
+<li><b>Injection defences</b>: validated input, escaped output (XSS) and parameterised queries (SQL injection).</li>
+<li><b>Safe exports</b>: CSV cells are neutralised against spreadsheet formula injection.</li>
+<li><b>Strict CSP</b>: no inline scripts or styles, so injected code can't run.</li>
+<li><b>Sessions</b>: 15-minute idle timeout, lockout after repeated failed logins, audit trail.</li>
+</ul>
+<a class="btn sm" href="app.html#/security">Read the full security page</a> <a class="btn sm ghost" href="app.html#/testing">Run the live tests</a></div></div></section>
+
+<section id="safe"><h2>Stay safe online: try the password check</h2>
+<div class="card"><label for="pw">Type a password to test (it never leaves your device)</label>
+<input id="pw" type="password" autocomplete="off" maxlength="72" placeholder="Try: Sunny2day vs. correct-horse-battery-staple">
+<div class="meter" aria-hidden="true"><span id="bar"></span></div>
+<p id="verdict" aria-live="polite" class="mut">Start typing to see feedback.</p>
+<ul id="hints" class="mut"></ul>
+<p class="mut">Good habits: use a long unique passphrase, never share your attendance code or password, and only log in at the official address. SecureAttend will never email you asking for your password.</p></div></section>
+
+<section id="faq"><h2>Frequently asked questions</h2>
+<details><summary>Can a student check in for a friend?</summary><p>The code only proves someone knows it, so lecturers should show it in the room and keep the window short (5–10 minutes). Every check-in is tied to the logged-in student, recorded with a timestamp and visible in the audit trail, and lecturers can correct any entry.</p></details>
+<details><summary>What happens if I miss a class for a good reason?</summary><p>Open "My attendance", choose the missed session and submit a short reason. Your lecturer approves or rejects it; approved excuses don't count against your rate.</p></details>
+<details><summary>Who can see my attendance?</summary><p>You, the lecturer of that course, and system administrators. Nobody else, and no data is shared with third parties. See the <a href="privacy.html">privacy notice</a>.</p></details>
+<details><summary>How is the attendance rate calculated?</summary><p>(Present + Late) ÷ (Present + Late + Absent). Excused sessions are left out of the calculation. Below 75% you'll see a warning.</p></details>
+<details><summary>Is this a real, hosted service?</summary><p>This build is a front-end demo that stores data in your own browser. The <a href="app.html#/deploy">Deployment page</a> shows exactly how it moves to a Node/Express + PostgreSQL server behind HTTPS for public use.</p></details>
+</section>
+
+<section class="hero"><h2>Ready to try it?</h2><p>Create a student account in under a minute, or log in with the demo accounts listed on the login page.</p><a class="btn" href="app.html#/register">Create account</a> <a class="btn ghost" href="app.html#/login">Log in</a></section>
+</main>
+<footer>SecureAttend · Net Centric Computing course project · <a href="privacy.html">Privacy</a> · <a href="app.html#/project">Project documentation</a></footer>
+<script src="js/common.js"></script>
+<script src="js/landing.js"></script>
+</body></html>

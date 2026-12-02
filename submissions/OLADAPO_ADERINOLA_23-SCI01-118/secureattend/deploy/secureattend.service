@@ -1,0 +1,17 @@
+# /etc/systemd/system/secureattend.service  (then: systemctl enable --now secureattend)
+[Unit]
+Description=SecureAttend
+After=network.target
+
+[Service]
+WorkingDirectory=/var/www/secureattend
+EnvironmentFile=/var/www/secureattend/.env
+ExecStart=/usr/bin/node --no-warnings server.js
+Restart=on-failure
+User=secureattend
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/secureattend
+
+[Install]
+WantedBy=multi-user.target

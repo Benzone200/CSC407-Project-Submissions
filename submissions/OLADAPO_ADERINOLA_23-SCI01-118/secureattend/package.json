@@ -1,0 +1,12 @@
+{
+  "name": "secureattend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --no-warnings --test test/db.test.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  }
+}
