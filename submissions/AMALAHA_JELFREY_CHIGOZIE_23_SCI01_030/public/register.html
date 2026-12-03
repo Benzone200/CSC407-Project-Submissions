@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration | DCS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">DCS</div>
+        <h2>Departmental Clearance System</h2>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <main class="registration-container">
+
+        <div class="registration-card">
+
+            <h1>Create Student Account</h1>
+            <p>Register to begin your departmental clearance.</p>
+
+            <form id="registrationForm">
+
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName"
+                    placeholder="Enter your full name" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email"
+                    placeholder="Enter your email" required>
+
+                <label for="matricNumber">Matriculation Number</label>
+                <input type="text" id="matricNumber"
+                    placeholder="Enter your matric number" required>
+
+                <label for="department">Department</label>
+                <input type="text" id="department"
+                    value="Computer Science" readonly>
+
+                <label for="level">Current Level</label>
+                <select id="level" required>
+                    <option value="">Select your level</option>
+                    <option value="100">100 Level</option>
+                    <option value="200">200 Level</option>
+                    <option value="300">300 Level</option>
+                    <option value="400">400 Level</option>
+                    <option value="500">500 Level</option>
+                </select>
+
+                <label for="password">Password</label>
+                <input type="password" id="password"
+                    placeholder="Create a password" required>
+
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword"
+                    placeholder="Confirm your password" required>
+
+                <button type="submit" class="register-button">
+                    Create Account
+                </button>
+
+                <p id="registrationMessage"></p>
+
+            </form>
+
+            <p class="login-link">
+                Already registered?
+                <a href="login.html">Login here</a>
+            </p>
+
+        </div>
+
+    </main>
+
+    <script src="script.bundle.js"></script>
+
+</body>
+</html>

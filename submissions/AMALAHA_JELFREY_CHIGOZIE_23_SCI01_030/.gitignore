@@ -1,0 +1,11 @@
+node_modules/
+.npm-cache/
+.env
+.env.*
+!.env.example
+.vercel/
+Database/*.sqlite
+Database/*.sqlite-*
+uploads/*
+!uploads/.gitkeep
+public/script.bundle.js

@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | DCS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">DCS</div>
+    <h2>Administrator Portal</h2>
+    <nav>
+        <button id="logoutButton">Logout</button>
+    </nav>
+</header>
+
+<main class="dashboard-container">
+
+    <section class="welcome-panel">
+        <h1>Administrator Dashboard</h1>
+        <p>Manage students, officers and departmental clearance activities.</p>
+    </section>
+
+    <section class="dashboard-stats">
+        <div class="stat-card">
+            <h3>Registered Students</h3>
+            <p id="totalStudents">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Clearance Applications</h3>
+            <p id="totalApplications">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Completed Applications</h3>
+            <p id="completedApplications">0</p>
+        </div>
+    </section>
+
+    <section class="clearance-section">
+
+        <h2>Create Officer Account</h2>
+
+        <form id="officerForm">
+
+            <label>Officer's Full Name</label>
+            <input type="text" id="officerName" required>
+
+            <label>Email Address</label>
+            <input type="email" id="officerEmail" required>
+
+            <label>Temporary Password</label>
+            <input type="password" id="officerPassword" minlength="8" required>
+
+            <button type="submit" class="register-button">
+                Create Officer
+            </button>
+
+            <p id="officerMessage"></p>
+        </form>
+
+    </section>
+
+    <section class="clearance-section">
+
+        <h2>Assign Officers to Units</h2>
+
+        <form id="assignmentForm">
+
+            <label>Select Officer</label>
+            <select id="officerSelect" required>
+                <option value="">Select an officer</option>
+            </select>
+
+            <label>Select Clearance Unit</label>
+            <select id="unitSelect" required>
+                <option value="">Select a unit</option>
+            </select>
+
+            <button type="submit" class="register-button">
+                Assign Officer
+            </button>
+
+            <p id="assignmentMessage"></p>
+
+        </form>
+
+    </section>
+
+    <section class="clearance-section">
+        <h2>All Clearance Applications</h2>
+
+        <div id="adminApplications">
+            Loading applications...
+        </div>
+    </section>
+
+</main>
+
+<script src="script.bundle.js"></script>
+</body>
+</html>

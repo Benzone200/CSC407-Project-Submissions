@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | DCS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">DCS</div>
+    <h2>Student Clearance Portal</h2>
+    <nav>
+        <button id="logoutButton">Logout</button>
+    </nav>
+</header>
+
+<main class="dashboard-container">
+
+    <section class="welcome-panel">
+        <h1>Welcome, <span id="studentName">Student</span></h1>
+        <p>Track your departmental clearance progress here.</p>
+    </section>
+
+    <section class="dashboard-stats">
+        <div class="stat-card">
+            <h3>Application Status</h3>
+            <p id="applicationStatus">Not submitted</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Approved Units</h3>
+            <p id="approvedCount">0 / 5</p>
+        </div>
+    </section>
+
+    <section class="clearance-section">
+        <h2>Clearance Progress</h2>
+
+        <div id="clearanceList">
+            <p>Loading clearance information...</p>
+        </div>
+
+        <button id="applyButton" class="register-button">
+            Submit Clearance Application
+        </button>
+    </section>
+
+</main>
+
+<script src="script.bundle.js"></script>
+</body>
+</html>

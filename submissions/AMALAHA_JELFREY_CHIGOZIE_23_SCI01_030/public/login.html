@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login | DCS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">DCS</div>
+    <h2>Departmental Clearance System</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="register.html">Register</a>
+    </nav>
+</header>
+
+<main class="registration-container">
+    <div class="registration-card">
+
+        <h1>Welcome Back</h1>
+        <p>Login to access your clearance dashboard.</p>
+
+        <form id="loginForm">
+
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail"
+                   placeholder="Enter your email" required>
+
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword"
+                   placeholder="Enter your password" required>
+
+            <button type="submit" class="register-button">
+                Login
+            </button>
+
+            <p id="loginMessage"></p>
+
+        </form>
+
+        <p class="login-link">
+            Don't have an account?
+            <a href="register.html">Register here</a>
+        </p>
+
+    </div>
+</main>
+
+    <script src="script.bundle.js"></script>
+
+</body>
+</html>
