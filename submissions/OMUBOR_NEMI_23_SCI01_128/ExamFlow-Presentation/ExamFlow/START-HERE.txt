@@ -1,0 +1,24 @@
+EXAMFLOW — EXAMINATION SCHEDULING SYSTEM
+
+QUICK OFFLINE DEMONSTRATION
+Open index.html in Chrome or another browser. This is a standalone prototype with sample data and browser storage. It does not connect to the Python backend or database. The source/ folder contains its equivalent separated HTML, CSS and JavaScript files for code review.
+
+FULL SYSTEM (THE VERSION DESCRIBED IN THE REPORT)
+1. Install Python 3.11 or newer. On Windows select Add Python to PATH.
+2. Double-click Start-Windows.bat or run python app.py in this folder.
+3. Open http://127.0.0.1:8000 in Chrome. Keep the terminal open.
+4. Sign in as admin with the initial password printed in the terminal. Change it when prompted.
+5. Add departments, courses, venues, student and invigilator accounts and registrations. Set the academic period, generate a timetable, review and publish it. Sign in with a student account to demonstrate the published schedule.
+The database examflow.sqlite3 is generated automatically on first run. No external Python packages are needed. README.md contains detailed instructions.
+
+CODE TO SHOW YOUR LECTURER
+app.py: server-rendered HTML/CSS, HTTP routes, database schema, login, authorization and greedy scheduling algorithm. See init(), validate(), generate(), mutate() and layout().
+test_app.py: automated workflow test. Run python test_app.py.
+source/index.html, source/style.css, source/script.js: code for the offline prototype only.
+ExamFlow_Project_Report.docx: academic report for the full Python/SQLite implementation.
+
+EXPLAIN THE ALGORITHM
+Courses are considered in descending order of seating demand, using the higher of expected enrollment and actual registrations. The scheduler searches approved dates, slots, venues and invigilators for a valid assignment. It checks capacity, shared registered students, department/level groups, venue and invigilator collisions. Unscheduled courses are reported; a greedy algorithm does not guarantee an optimal or feasible solution for every input.
+
+LIMITATIONS
+Local academic demonstration; not publicly hosted. The full version supports one active academic period, fixed slots and one venue/invigilator per exam. Production security and browser testing are still necessary.

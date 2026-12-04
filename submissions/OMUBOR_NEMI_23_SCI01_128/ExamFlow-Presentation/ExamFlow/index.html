@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ExamFlow | Examination Scheduling System</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          15px system-ui,
+          sans-serif;
+        background: #f3f6fb;
+        color: #17253b;
+      }
+      aside {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 235px;
+        background: #142b49;
+        color: white;
+        padding: 26px 18px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+      aside h2 {
+        font-size: 25px;
+        margin-bottom: 5px;
+      }
+      aside p {
+        color: #a8bed7;
+        font-size: 12px;
+        margin-bottom: 35px;
+      }
+      nav button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        background: transparent;
+        color: #d5e2f1;
+        margin: 5px 0;
+        padding: 13px;
+        border: 0;
+        border-radius: 8px;
+      }
+      nav button.active,
+      nav button:hover {
+        background: #285078;
+        color: white;
+      }
+      main {
+        margin-left: 235px;
+        padding: 32px;
+        max-width: 1500px;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+      }
+      header p,
+      .muted {
+        color: #64748b;
+      }
+      button {
+        cursor: pointer;
+        font: inherit;
+        border: 0;
+        border-radius: 7px;
+        padding: 10px 15px;
+        background: #245fa7;
+        color: white;
+      }
+      button.secondary {
+        background: #e8eef7;
+        color: #24476d;
+      }
+      button.danger {
+        background: #fce8e8;
+        color: #9b2323;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #e5a83b;
+      }
+      .banner {
+        background: linear-gradient(110deg, #173b68, #2868a9);
+        color: white;
+        padding: 28px;
+        border-radius: 14px;
+        margin-bottom: 24px;
+      }
+      .banner p {
+        color: #e1edff;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        margin-bottom: 24px;
+      }
+      .card,
+      .panel {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 21px;
+      }
+      .card strong {
+        display: block;
+        font-size: 30px;
+        margin-top: 10px;
+      }
+      .card span {
+        color: #64748b;
+      }
+      .panel {
+        margin-bottom: 20px;
+      }
+      .toolbar {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-bottom: 17px;
+      }
+      .tablewrap {
+        overflow: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        white-space: nowrap;
+      }
+      th,
+      td {
+        padding: 13px 10px;
+        border-bottom: 1px solid #e8edf4;
+      }
+      th {
+        background: #f5f8fc;
+        color: #53657b;
+        font-size: 12px;
+        text-transform: uppercase;
+      }
+      input,
+      select {
+        font: inherit;
+        padding: 10px;
+        border: 1px solid #ccd7e4;
+        border-radius: 7px;
+        min-width: 0;
+        background: white;
+      }
+      form {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 12px;
+        align-items: end;
+      }
+      label {
+        display: grid;
+        gap: 6px;
+        font-size: 13px;
+        color: #53657b;
+      }
+      .badge {
+        display: inline-block;
+        background: #e2f5ed;
+        color: #176746;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+      }
+      .notice {
+        padding: 12px;
+        background: #fff1d5;
+        border-radius: 8px;
+        margin-bottom: 15px;
+      }
+      .empty {
+        padding: 25px;
+        text-align: center;
+        color: #64748b;
+      }
+      #toast {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #142b49;
+        color: white;
+        padding: 15px;
+        border-radius: 8px;
+        display: none;
+        max-width: 90vw;
+        z-index: 2;
+      }
+      @media (max-width: 760px) {
+        aside {
+          position: static;
+          width: auto;
+          padding: 15px;
+        }
+        aside p {
+          margin-bottom: 10px;
+        }
+        nav {
+          display: flex;
+          overflow: auto;
+        }
+        nav button {
+          width: auto;
+          white-space: nowrap;
+        }
+        main {
+          margin: 0;
+          padding: 16px;
+        }
+        .cards {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        header {
+          align-items: start;
+          gap: 8px;
+        }
+        h1 {
+          font-size: 23px;
+        }
+      }
+      @media print {
+        aside,
+        header button,
+        .toolbar,
+        form,
+        .no-print,
+        #toast {
+          display: none !important;
+        }
+        main {
+          margin: 0;
+          padding: 0;
+        }
+        .panel {
+          border: 0;
+        }
+        body {
+          background: white;
+        }
+      }
+
+      #storage-status:empty {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <aside>
+      <h2>ExamFlow</h2>
+      <p>EXAMINATION MANAGEMENT</p>
+      <nav id="nav"></nav>
+    </aside>
+    <main>
+      <header>
+        <div>
+          <h1 id="title"></h1>
+          <p id="subtitle">Academic examination management portal</p>
+        </div>
+        <button class="secondary" onclick="show('Timetable')">
+          View timetable
+        </button>
+      </header>
+      <p id="storage-status" role="status" class="muted"></p>
+      <div id="content"></div>
+    </main>
+    <div id="toast" role="status"></div>
+    <script>
+      const seed = {
+        courses: [
+          {
+            code: "CSC301",
+            name: "Database Management",
+            group: "Computer Science 300",
+            count: 80,
+          },
+          {
+            code: "CSC303",
+            name: "Computer Networks",
+            group: "Computer Science 300",
+            count: 75,
+          },
+          {
+            code: "CSC305",
+            name: "Software Engineering",
+            group: "Computer Science 300",
+            count: 80,
+          },
+          {
+            code: "MTH201",
+            name: "Linear Algebra",
+            group: "Mathematics 200",
+            count: 45,
+          },
+        ],
+        venues: [
+          { name: "Hall A", capacity: 120 },
+          { name: "Hall B", capacity: 90 },
+          { name: "Hall C", capacity: 60 },
+        ],
+        staff: ["Dr. Ade", "Dr. Bello", "Mrs. Okafor"],
+        schedule: [],
+        published: [],
+        settings: {
+          session: "2026/2027",
+          semester: "First",
+          start: "2026-12-14",
+          end: "2026-12-18",
+        },
+      };
+      let db = structuredClone(seed);
+      let storageWarning = "";
+      try {
+        const stored = JSON.parse(localStorage.getItem("examflow-v1"));
+        if (stored !== null) {
+          const valid =
+            Array.isArray(stored.courses) &&
+            Array.isArray(stored.venues) &&
+            Array.isArray(stored.staff) &&
+            Array.isArray(stored.schedule) &&
+            Array.isArray(stored.published) &&
+            stored.settings &&
+            ["session", "semester", "start", "end"].every(
+              (key) => typeof stored.settings[key] === "string",
+            );
+          if (valid) db = stored;
+          else storageWarning = "Saved browser data could not be loaded.";
+        }
+      } catch {
+        storageWarning = "Saved browser data could not be loaded.";
+      }
+      function periodLength({ start, end }) {
+        const startTime = Date.parse(start + "T00:00:00Z");
+        const endTime = Date.parse(end + "T00:00:00Z");
+        const days = (endTime - startTime) / 86400000 + 1;
+        return days >= 1 && days <= 366 ? days : 0;
+      }
+      let page = "Dashboard";
+      const pages = [
+        "Dashboard",
+        "Courses",
+        "Venues",
+        "Invigilators",
+        "Scheduling",
+        "Timetable",
+        "Settings",
+      ];
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) =>
+        String(s ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      function save() {
+        try {
+          localStorage.setItem("examflow-v1", JSON.stringify(db));
+          storageWarning = "";
+        } catch {
+          storageWarning =
+            "Browser storage is unavailable. Changes will be lost when this page closes.";
+        }
+      }
+      function toast(s) {
+        $("toast").textContent = s;
+        $("toast").style.display = "block";
+        clearTimeout(window.tt);
+        window.tt = setTimeout(() => ($("toast").style.display = "none"), 4500);
+      }
+      function show(p) {
+        page = p;
+        render();
+      }
+      function table(head, rows) {
+        return rows.length
+          ? `<div class="tablewrap"><table><thead><tr>${head.map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x) => `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`
+          : '<div class="empty">No records yet.</div>';
+      }
+      function field(label, name, type = "text", value = "") {
+        return `<label>${label}<input required name="${name}" type="${type}" value="${esc(value)}" ${type === "number" ? 'min="1" step="1"' : ""}></label>`;
+      }
+      function select(label, name, values) {
+        return `<label>${label}<select required name="${name}">${values.map((v) => `<option value="${esc(v)}">${esc(v)}</option>`).join("")}</select></label>`;
+      }
+      function form(kind, fields, button) {
+        return `<form onsubmit="submitForm(event,'${kind}')">${fields}<button>${button}</button></form>`;
+      }
+      function panel(title, body) {
+        return `<section class="panel"><h3>${title}</h3>${body}</section>`;
+      }
+      function del(kind, i) {
+        return `<button class="danger" onclick="removeItem('${kind}',${i})">Delete</button>`;
+      }
+      function scheduleTable(rows, editable = false) {
+        return table(
+          [
+            "Course",
+            "Title",
+            "Group",
+            "Date",
+            "Time",
+            "Venue",
+            "Invigilator",
+            ...(editable ? ["Action"] : []),
+          ],
+          rows.map((r, i) => [
+            esc(r.code),
+            esc(r.name),
+            esc(r.group),
+            esc(r.date),
+            esc(r.slot),
+            esc(r.venue),
+            esc(r.staff),
+            ...(editable ? [del("schedule", i)] : []),
+          ]),
+        );
+      }
+      const slots = ["09:00–11:00", "12:00–14:00", "15:00–17:00"];
+      function render() {
+        $("storage-status").textContent = storageWarning;
+        $("nav").innerHTML = pages
+          .map(
+            (p) =>
+              `<button class="${page === p ? "active" : ""}" onclick="show('${p}')">${p}</button>`,
+          )
+          .join("");
+        $("title").textContent = page;
+        $("subtitle").textContent =
+          db.settings.session + " • " + db.settings.semester + " semester";
+        let h = "";
+        if (page === "Dashboard") {
+          h =
+            `<div class="banner"><h2>Welcome to ExamFlow</h2><p>Plan examinations, manage resources and publish clash-free timetables.</p><button class="secondary" onclick="show('Scheduling')">Create examination schedule →</button></div><div class="cards">${[
+              ["Courses", db.courses.length],
+              ["Venues", db.venues.length],
+              ["Invigilators", db.staff.length],
+              ["Scheduled exams", db.schedule.length],
+            ]
+              .map(
+                ([k, v]) =>
+                  `<div class="card"><span>${k}</span><strong>${v}</strong></div>`,
+              )
+              .join("")}</div>` +
+            panel("Current draft", scheduleTable(db.schedule));
+        }
+        if (page === "Courses")
+          h =
+            panel(
+              "Add course",
+              form(
+                "courses",
+                field("Course code", "code") +
+                  field("Course title", "name") +
+                  field("Department / level group", "group") +
+                  field("Number of students", "count", "number"),
+                "Add course",
+              ),
+            ) +
+            panel(
+              "Registered courses",
+              table(
+                ["Code", "Title", "Group", "Students", "Action"],
+                db.courses.map((c, i) => [
+                  esc(c.code),
+                  esc(c.name),
+                  esc(c.group),
+                  esc(c.count),
+                  del("courses", i),
+                ]),
+              ),
+            );
+        if (page === "Venues")
+          h =
+            panel(
+              "Add venue",
+              form(
+                "venues",
+                field("Venue name", "name") +
+                  field("Seating capacity", "capacity", "number"),
+                "Add venue",
+              ),
+            ) +
+            panel(
+              "Examination venues",
+              table(
+                ["Venue", "Capacity", "Action"],
+                db.venues.map((v, i) => [
+                  esc(v.name),
+                  esc(v.capacity),
+                  del("venues", i),
+                ]),
+              ),
+            );
+        if (page === "Invigilators")
+          h =
+            panel(
+              "Add invigilator",
+              form("staff", field("Full name", "name"), "Add invigilator"),
+            ) +
+            panel(
+              "Invigilators",
+              table(
+                ["Name", "Action"],
+                db.staff.map((s, i) => [esc(s), del("staff", i)]),
+              ),
+            );
+        if (page === "Scheduling")
+          h =
+            panel(
+              "Automatic scheduling",
+              `<p class="muted">Uses approved dates, seating capacity, group conflicts and invigilator availability. Draft changes do not affect the published timetable.</p><div class="toolbar"><button onclick="generate()">Generate timetable</button><button class="secondary" onclick="publish()">Publish timetable</button><button class="danger" onclick="clearDraft()">Clear draft</button></div><p>${db.schedule.length} of ${db.courses.length} courses scheduled.</p>`,
+            ) +
+            panel(
+              "Manually schedule an examination",
+              form(
+                "manual",
+                select(
+                  "Course",
+                  "code",
+                  db.courses.map((c) => c.code),
+                ) +
+                  field("Date", "date", "date", db.settings.start) +
+                  select("Time slot", "slot", slots) +
+                  select(
+                    "Venue",
+                    "venue",
+                    db.venues.map((v) => v.name),
+                  ) +
+                  select("Invigilator", "staff", db.staff),
+                "Add examination",
+              ),
+            ) +
+            panel("Draft timetable", scheduleTable(db.schedule, true));
+        if (page === "Timetable")
+          h = panel(
+            "Published examination timetable",
+            `<p><span class="badge">${db.published.length} published exams</span></p><div class="toolbar"><input id="filter" aria-label="Search timetable" placeholder="Search course, group or venue" oninput="filterTable()"><button onclick="window.print()">Print timetable</button><button class="secondary" onclick="downloadCSV()">Export CSV</button></div><div id="results">${scheduleTable(db.published)}</div>`,
+          );
+        if (page === "Settings")
+          h =
+            panel(
+              "Academic settings",
+              form(
+                "settings",
+                field(
+                  "Academic session",
+                  "session",
+                  "text",
+                  db.settings.session,
+                ) +
+                  select("Semester", "semester", ["First", "Second"]) +
+                  field("Start date", "start", "date", db.settings.start) +
+                  field("End date", "end", "date", db.settings.end),
+                "Save settings",
+              ),
+            ) +
+            panel(
+              "About this prototype",
+              '<p>Data is stored locally in this browser. This is a single-device prototype, not a secure multi-user portal.</p><button class="danger" onclick="resetDemo()">Reset demo data</button>',
+            );
+        $("content").innerHTML = h;
+        if (page === "Settings")
+          document.querySelector("[name=semester]").value =
+            db.settings.semester;
+      }
+      function submitForm(e, k) {
+        e.preventDefault();
+        let x = Object.fromEntries(new FormData(e.target));
+        for (let key in x) x[key] = x[key].trim();
+        if (Object.values(x).some((v) => !v))
+          return toast("Please complete every field.");
+        if (k === "courses") {
+          x.code = x.code.toUpperCase();
+          x.count = Number(x.count);
+          if (db.courses.some((c) => c.code === x.code))
+            return toast("Course code already exists.");
+          db.courses.push(x);
+        }
+        if (k === "venues") {
+          x.capacity = Number(x.capacity);
+          if (
+            db.venues.some((v) => v.name.toLowerCase() === x.name.toLowerCase())
+          )
+            return toast("Venue already exists.");
+          db.venues.push(x);
+        }
+        if (k === "staff") {
+          if (db.staff.some((s) => s.toLowerCase() === x.name.toLowerCase()))
+            return toast("Invigilator already exists.");
+          db.staff.push(x.name);
+        }
+        if (k === "settings") {
+          if (!periodLength(x))
+            return toast(
+              "Choose an examination period between 1 and 366 days.",
+            );
+          if (db.schedule.some((r) => r.date < x.start || r.date > x.end))
+            return toast(
+              "Clear the draft before changing dates outside its range.",
+            );
+          db.settings = x;
+        }
+        if (k === "manual") {
+          let c = db.courses.find((c) => c.code === x.code);
+          if (!c) return toast("Choose a valid course.");
+          let r = { ...c, ...x };
+          let err = conflict(r, db.schedule);
+          if (err) return toast(err);
+          db.schedule.push(r);
+          sortDraft();
+        }
+        save();
+        render();
+        toast("Saved successfully.");
+      }
+      function removeItem(k, i) {
+        let item = db[k][i];
+        if (
+          k !== "schedule" &&
+          db.schedule.some((r) =>
+            k === "courses"
+              ? r.code === item.code
+              : k === "venues"
+                ? r.venue === item.name
+                : r.staff === item,
+          )
+        )
+          return toast("Remove the associated draft examination first.");
+        if (!confirm("Delete this record?")) return;
+        db[k].splice(i, 1);
+        save();
+        render();
+      }
+      function conflict(r, rows) {
+        if (!slots.includes(r.slot)) return "Choose a valid time slot.";
+        if (r.date < db.settings.start || r.date > db.settings.end)
+          return "Date outside examination period.";
+        if (!db.venues.some((v) => v.name === r.venue && v.capacity >= r.count))
+          return "Venue capacity is insufficient.";
+        if (!db.staff.includes(r.staff)) return "Invigilator unavailable.";
+        if (rows.some((s) => s.code === r.code))
+          return "Course is already scheduled.";
+        let same = rows.filter((s) => s.date === r.date && s.slot === r.slot);
+        if (same.some((s) => s.group.toLowerCase() === r.group.toLowerCase()))
+          return "Student group has another exam.";
+        if (same.some((s) => s.venue === r.venue))
+          return "Venue is already booked.";
+        if (same.some((s) => s.staff === r.staff))
+          return "Invigilator is already booked.";
+        return "";
+      }
+      function sortDraft() {
+        db.schedule.sort((a, b) =>
+          (a.date + a.slot).localeCompare(b.date + b.slot),
+        );
+      }
+      function generate() {
+        if (db.schedule.length && !confirm("Replace the current draft?"))
+          return;
+        let rows = [],
+          missing = [];
+        const days = periodLength(db.settings);
+        if (!days)
+          return toast("Choose an examination period between 1 and 366 days.");
+        const start = Date.parse(db.settings.start + "T00:00:00Z");
+        const dates = Array.from({ length: days }, (_, i) =>
+          new Date(start + i * 86400000).toISOString().slice(0, 10),
+        );
+        const venues = [...db.venues].sort((a, b) => a.capacity - b.capacity);
+        for (let c of [...db.courses].sort((a, b) => b.count - a.count)) {
+          let found = false;
+          outer: for (let date of dates)
+            for (let slot of slots)
+              for (let v of venues)
+                for (let staff of db.staff) {
+                  let r = { ...c, date, slot, venue: v.name, staff };
+                  if (!conflict(r, rows)) {
+                    rows.push(r);
+                    found = true;
+                    break outer;
+                  }
+                }
+          if (!found) missing.push(c.code);
+        }
+        db.schedule = rows;
+        sortDraft();
+        save();
+        render();
+        toast(
+          missing.length
+            ? "Could not schedule: " + missing.join(", ")
+            : "Timetable generated successfully.",
+        );
+      }
+      function publish() {
+        if (!db.schedule.length)
+          return toast("Generate or add examinations first.");
+        for (const [i, row] of db.schedule.entries()) {
+          const error = conflict(
+            row,
+            db.schedule.filter((_, index) => index !== i),
+          );
+          if (error) return toast(row.code + ": " + error);
+        }
+        if (
+          db.schedule.length < db.courses.length &&
+          !confirm("Some courses are unscheduled. Publish partial timetable?")
+        )
+          return;
+        db.published = structuredClone(db.schedule);
+        save();
+        show("Timetable");
+        toast("Timetable published on this browser.");
+      }
+      function clearDraft() {
+        if (confirm("Clear all draft examinations?")) {
+          db.schedule = [];
+          save();
+          render();
+        }
+      }
+      function filteredTimetable() {
+        const q = $("filter").value.trim().toLowerCase();
+        return db.published.filter((r) =>
+          Object.values(r).join(" ").toLowerCase().includes(q),
+        );
+      }
+      function filterTable() {
+        $("results").innerHTML = scheduleTable(filteredTimetable());
+      }
+      function downloadCSV() {
+        let keys = ["code", "name", "group", "date", "slot", "venue", "staff"];
+        let quote = (v) =>
+          '"' +
+          String(v)
+            .replace(/^[=+@-]/, "'$&")
+            .replaceAll('"', '""') +
+          '"';
+        let csv = [
+          keys.join(","),
+          ...filteredTimetable().map((r) =>
+            keys.map((k) => quote(r[k])).join(","),
+          ),
+        ].join("\n");
+        let a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+        a.download = "exam-timetable.csv";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      }
+      function resetDemo() {
+        if (confirm("Replace all local data with sample records?")) {
+          db = structuredClone(seed);
+          save();
+          show("Dashboard");
+        }
+      }
+      render();
+    </script>
+  </body>
+</html>

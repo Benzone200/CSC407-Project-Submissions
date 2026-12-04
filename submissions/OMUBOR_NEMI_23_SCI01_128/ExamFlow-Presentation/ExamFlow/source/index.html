@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ExamFlow | Examination Scheduling System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <aside>
+      <h2>ExamFlow</h2>
+      <p>EXAMINATION MANAGEMENT</p>
+      <nav id="nav"></nav>
+    </aside>
+    <main>
+      <header>
+        <div>
+          <h1 id="title"></h1>
+          <p id="subtitle">Academic examination management portal</p>
+        </div>
+        <button class="secondary" onclick="show('Timetable')">
+          View timetable
+        </button>
+      </header>
+      <p id="storage-status" role="status" class="muted"></p>
+      <div id="content"></div>
+    </main>
+    <div id="toast" role="status"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
