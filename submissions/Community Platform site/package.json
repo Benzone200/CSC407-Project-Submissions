@@ -1,0 +1,16 @@
+{
+  "name": "maple-court",
+  "version": "1.0.0",
+  "description": "Community portal for neighborhood residents",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "engines": { "node": ">=22.5" },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0"
+  }
+}

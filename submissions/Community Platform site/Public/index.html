@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maple Court Neighbors</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home">Maple Court Neighbors</a>
+  <nav aria-label="Main"><a href="#home">Home</a><a href="#news">News</a><a href="#events">Events</a><a href="#about">About</a><a class="cta" id="authLink" href="login.html">Sign in</a></nav>
+</div></header>
+
+<main>
+<div class="view on" id="home">
+  <section class="hero"><div class="wrap">
+    <h1>What’s happening at Maple Court</h1>
+    <p>News, notices and events for everyone who lives here, in one place.</p>
+    <a class="btn" href="#news">Read the latest news</a><a class="btn alt" href="#events">See events</a>
+  </div></section>
+  <div class="wrap">
+    <div class="alert" id="alert" role="status" hidden></div>
+    <div class="sec"><h2>Latest news <a href="#news">All news</a></h2><div id="homeNews"></div></div>
+    <div class="sec"><h2>Coming up <a href="#events">All events</a></h2><div id="homeEvents"></div></div>
+    <div class="sec"><h2>Quick links</h2><div class="grid">
+      <a class="card" href="#news"><h3>Post a notice</h3><p>Share news with your neighbors.</p></a>
+      <a class="card" href="#about"><h3>Contact the committee</h3><p>Report a problem or ask a question.</p></a>
+      <a class="card" href="#about"><h3>Estate rules</h3><p>Bins, parking and quiet hours.</p></a>
+    </div></div>
+  </div>
+</div>
+
+<div class="view page" id="news"><div class="wrap">
+  <div class="phead"><h1>News and notices</h1><p class="lead">Updates from the committee and your neighbors. Newest first.</p></div>
+  <div class="two">
+    <div>
+      <div class="bar" id="filters" role="group" aria-label="Filter notices"></div>
+      <div id="list"></div>
+    </div>
+    <div class="side">
+      <div class="card"><h3>Post a notice</h3>
+        <p id="postGate">Sign in to post a notice. <a href="login.html">Sign in</a> or <a href="signup.html">create an account</a>.</p>
+        <form id="form" hidden>
+          <div><label for="t">Title</label><input id="t" required maxlength="80"></div>
+          <div><label for="c">Category</label><select id="c"><option>Community</option><option>Events</option><option>Maintenance</option><option>Urgent</option></select></div>
+          <div><label for="b">Details</label><textarea id="b" required maxlength="400"></textarea></div>
+          <button class="btn" type="submit">Post notice</button><div class="toast" id="toast" role="status"></div>
+        </form>
+      </div>
+      <div class="card"><h3>Before you post</h3>
+        <ul class="tips">
+          <li>Keep it short and friendly.</li>
+          <li>Use Urgent only for safety problems or service cuts.</li>
+          <li>Don’t share phone numbers or other people’s details.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<div class="view page" id="events"><div class="wrap">
+  <div class="phead"><h1>Events</h1><p class="lead">Meet your neighbors. Everyone is welcome, and kids too.</p></div>
+  <div class="two">
+    <div id="evList"></div>
+    <div class="side">
+      <div class="card"><h3>Regular meetings</h3>
+        <ul class="facts">
+          <li><b>Residents’ meeting</b><span>Last Saturday, 6 pm</span></li>
+          <li><b>Courtyard clean-up</b><span>Third Saturday, 10 am</span></li>
+          <li><b>Coffee morning</b><span>First Sunday, 9 am</span></li>
+        </ul>
+      </div>
+      <div class="card"><h3>Have an idea for an event?</h3>
+        <p>Tell the committee and we’ll add it to the list.</p>
+        <a class="btn" href="#about">Contact the committee</a>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<div class="view page about" id="about"><div class="wrap">
+  <div class="phead"><h1>About Maple Court</h1><p class="lead">A community of 48 homes in four buildings, run by a residents’ committee.</p></div>
+  <div class="two">
+    <div>
+      <h2 class="h2">Our community</h2>
+      <p>Maple Court is a friendly place to live, and this site keeps everyone in the loop. The committee shares news here, lists events, and answers questions from residents.</p>
+      <h2 class="h2">The committee</h2>
+      <div class="grid">
+        <div class="card person"><span class="av" aria-hidden="true">NE</span><div><h3>Ngozi Eze</h3><p>Chair, Flat 2A</p></div></div>
+        <div class="card person"><span class="av" aria-hidden="true">TB</span><div><h3>Tunde Bello</h3><p>Treasurer, Flat 7C</p></div></div>
+        <div class="card person"><span class="av" aria-hidden="true">AO</span><div><h3>Amara Obi</h3><p>Secretary, Flat 4B</p></div></div>
+      </div>
+      <h2 class="h2">Good to know</h2>
+      <details open><summary>When are bins collected?</summary><p>General waste goes out Saturday night and recycling every second Saturday.</p></details>
+      <details><summary>Where can visitors park?</summary><p>Visitor bays are by the main gate. Please do not block the fire lane.</p></details>
+      <details><summary>What are the quiet hours?</summary><p>10 pm to 7 am on weeknights and 11 pm to 8 am on weekends.</p></details>
+    </div>
+    <div class="side">
+      <div class="card"><h3>Contact the committee</h3>
+        <form id="cform">
+          <div><label for="cn">Your name</label><input id="cn" required maxlength="60"></div>
+          <div><label for="cm">Message</label><textarea id="cm" required maxlength="1000"></textarea></div>
+          <button class="btn" type="submit">Send message</button><div class="toast" id="ctoast" role="status"></div>
+        </form>
+      </div>
+      <div class="card"><h3>Estate office</h3>
+        <ul class="facts">
+          <li><b>Hours</b><span>8 am to 4 pm</span></li>
+          <li><b>Email</b><span>hello@maplecourt.example</span></li>
+          <li><b>Repairs</b><span>Report at the office</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></div>
+</main>
+
+<footer><div class="wrap">
+  <div class="grid">
+    <div><h3>Maple Court Neighbors</h3><p>Run by residents, for residents.</p></div>
+    <div><h3>Pages</h3><a href="#home">Home</a><a href="#news">News</a><a href="#events">Events</a><a href="#about">About</a></div>
+    <div><h3>Contact</h3><a href="mailto:hello@maplecourt.example">hello@maplecourt.example</a><span>Estate office: 8 am to 4 pm</span></div>
+  </div>
+</div></footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

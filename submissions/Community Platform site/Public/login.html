@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign in · Maple Court Neighbors</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">Maple Court Neighbors</a>
+  <nav aria-label="Main"><a href="index.html">Back to site</a></nav>
+</div></header>
+<main class="auth">
+  <div class="card auth-card">
+    <h1>Sign in</h1>
+    <p class="lead">Welcome back. Sign in to post notices.</p>
+    <form id="authForm" data-mode="login">
+      <div><label for="email">Email</label><input id="email" type="email" autocomplete="email" required></div>
+      <div><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+      <button class="btn" type="submit">Sign in</button>
+      <div class="toast" id="msg" role="status"></div>
+    </form>
+    <p class="switch">New to Maple Court? <a href="signup.html">Create an account</a></p>
+  </div>
+</main>
+<script type="module" src="/js/authPage.js"></script>
+</body>
+</html>
