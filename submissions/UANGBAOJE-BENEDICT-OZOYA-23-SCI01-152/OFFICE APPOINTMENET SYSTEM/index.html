@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Office Appointment System</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* ========== HEADER ========== */
+        .top-header {
+            background: var(--primary);
+            color: white;
+            padding: 18px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        .nav-btns {
+            display: flex;
+            gap: 12px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1.5px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        /* ========== MAIN LAYOUT ========== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* ========== CARDS ========== */
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+            padding: 28px;
+            border: 1px solid var(--border);
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .card-subtitle {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        /* ========== FORM ========== */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        @media (max-width: 700px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 4px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: 14px;
+            background: #f8fafc;
+            transition: all 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 13px 24px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-block {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-success {
+            background: var(--success);
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            padding: 7px 14px;
+            font-size: 13px;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-outline:hover {
+            background: #f1f5f9;
+        }
+
+        /* ========== ADMIN LOGIN ========== */
+        .login-wrapper {
+            max-width: 420px;
+            margin: 60px auto;
+        }
+
+        .login-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+            color: white;
+        }
+
+        /* ========== STATS ========== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        @media (max-width: 800px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 14px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .stat-card .number {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-card .label {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .stat-card.pending .number { color: var(--warning); }
+        .stat-card.confirmed .number { color: var(--success); }
+        .stat-card.today .number { color: var(--accent); }
+
+        /* ========== APPOINTMENT LIST ========== */
+        .appointment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-height: 520px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .appointment-item {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 12px;
+            align-items: start;
+        }
+
+        .appointment-item h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .appointment-meta {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .status-confirmed {
+            background: #d1fae5;
+            color: #059669;
+        }
+
+        .action-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--muted);
+        }
+
+        .empty-state p {
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* ========== ALERT ========== */
+        .alert {
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <div class="top-header">
+        <div class="header-inner">
+            <div class="logo">Office<span>Appoint</span></div>
+            <div class="nav-btns">
+                <button class="nav-btn active" onclick="showSection('booking')">Book Appointment</button>
+                <button class="nav-btn" id="adminNavBtn" onclick="showSection('adminLogin')">Admin Login</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- ========== BOOKING SECTION ========== -->
+        <div id="bookingSection" class="section active">
+            <div class="card" style="max-width: 720px; margin: 0 auto;">
+                <h2 class="card-title">Book an Appointment</h2>
+                <p class="card-subtitle">Fill the form below to schedule a meeting with the appropriate department.</p>
+
+                <div id="bookingAlert" class="alert"></div>
+
+                <form id="appointmentForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" id="fullName" required placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address *</label>
+                            <input type="email" id="email" required placeholder="name@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number *</label>
+                            <input type="tel" id="phone" required placeholder="08012345678">
+                        </div>
+                        <div class="form-group">
+                            <label>Department *</label>
+                            <select id="department" required>
+                                <option value="">-- Select Department --</option>
+                                <option value="Human Resources">Human Resources</option>
+                                <option value="Finance">Finance</option>
+                                <option value="IT Support">IT Support</option>
+                                <option value="Administration">Administration</option>
+                                <option value="Academic Affairs">Academic Affairs</option>
+                                <option value="Student Affairs">Student Affairs</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Preferred Date *</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Preferred Time *</label>
+                            <select id="time" required>
+                                <option value="">-- Select Time --</option>
+                                <option value="09:00 AM">09:00 AM</option>
+                                <option value="10:00 AM">10:00 AM</option>
+                                <option value="11:00 AM">11:00 AM</option>
+                                <option value="12:00 PM">12:00 PM</option>
+                                <option value="01:00 PM">01:00 PM</option>
+                                <option value="02:00 PM">02:00 PM</option>
+                                <option value="03:00 PM">03:00 PM</option>
+                                <option value="04:00 PM">04:00 PM</option>
+                            </select>
+                        </div>
+                        <div class="form-group full">
+                            <label>Purpose of Appointment *</label>
+                            <textarea id="purpose" required placeholder="Briefly state the reason for your appointment..."></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-block">Submit Appointment Request</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ========== ADMIN LOGIN ========== -->
+        <div id="adminLoginSection" class="section">
+            <div class="login-wrapper">
+                <div class="card">
+                    <div class="login-icon">🔐</div>
+                    <h2 class="card-title" style="text-align:center;">Admin Access</h2>
+                    <p class="card-subtitle" style="text-align:center;">Enter the administrator password to continue</p>
+
+                    <div id="loginAlert" class="alert"></div>
+
+                    <form id="adminLoginForm">
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="adminPassword" required placeholder="Enter admin password">
+                        </div>
+                        <button type="submit" class="btn btn-block">Login to Dashboard</button>
+                    </form>
+                    <p style="text-align:center; margin-top:18px; font-size:13px; color:var(--muted);">
+                        Default password: <strong>admin123</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== ADMIN DASHBOARD ========== -->
+        <div id="adminDashboardSection" class="section">
+            <div class="admin-header">
+                <div>
+                    <h2 class="card-title" style="margin-bottom:4px;">Admin Dashboard</h2>
+                    <p style="color:var(--muted); font-size:14px;">Manage all office appointments</p>
+                </div>
+                <button class="btn btn-outline" onclick="logoutAdmin()">Logout</button>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number" id="statTotal">0</div>
+                    <div class="label">Total Appointments</div>
+                </div>
+                <div class="stat-card pending">
+                    <div class="number" id="statPending">0</div>
+                    <div class="label">Pending</div>
+                </div>
+                <div class="stat-card confirmed">
+                    <div class="number" id="statConfirmed">0</div>
+                    <div class="label">Confirmed</div>
+                </div>
+                <div class="stat-card today">
+                    <div class="number" id="statToday">0</div>
+                    <div class="label">Today</div>
+                </div>
+            </div>
+
+            <!-- Appointment List -->
+            <div class="card">
+                <h3 style="font-size:17px; margin-bottom:18px;">All Appointments</h3>
+                <div class="appointment-list" id="adminAppointmentList">
+                    <!-- Filled by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Office Appointment System &copy; 2025 | Academic Project
+    </footer>
+
+    <script>
+        // ========== CONFIG ==========
+        const ADMIN_PASSWORD = "admin123";   // Change this if you want
+
+        // ========== STATE ==========
+        let appointments = JSON.parse(localStorage.getItem('officeAppointments')) || [];
+        let isAdminLoggedIn = sessionStorage.getItem('adminLoggedIn') === 'true';
+
+        // ========== INIT ==========
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set min date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date').min = today;
+
+            // Restore admin session if still logged in
+            if (isAdminLoggedIn) {
+                showSection('adminDashboard');
+            }
+        });
+
+        // ========== SECTION SWITCHING ==========
+        function showSection(section) {
+            // Hide all
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+            if (section === 'booking') {
+                document.getElementById('bookingSection').classList.add('active');
+                document.querySelectorAll('.nav-btn')[0].classList.add('active');
+            } 
+            else if (section === 'adminLogin') {
+                if (isAdminLoggedIn) {
+                    showSection('adminDashboard');
+                    return;
+                }
+                document.getElementById('adminLoginSection').classList.add('active');
+                document.getElementById('adminNavBtn').classList.add('active');
+            } 
+            else if (section === 'adminDashboard') {
+                if (!isAdminLoggedIn) {
+                    showSection('adminLogin');
+                    return;
+                }
+                document.getElementById('adminDashboardSection').classList.add('active');
+                document.getElementById('adminNavBtn').classList.add('active');
+                document.getElementById('adminNavBtn').textContent = 'Admin Dashboard';
+                renderAdminDashboard();
+            }
+        }
+
+        // ========== BOOKING ==========
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const appointment = {
+                id: Date.now(),
+                fullName: document.getElementById('fullName').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                department: document.getElementById('department').value,
+                date: document.getElementById('date').value,
+                time: document.getElementById('time').value,
+                purpose: document.getElementById('purpose').value.trim(),
+                status: 'Pending',
+                createdAt: new Date().toISOString()
+            };
+
+            appointments.push(appointment);
+            localStorage.setItem('officeAppointments', JSON.stringify(appointments));
+
+            this.reset();
+            showAlert('bookingAlert', 'Appointment submitted successfully! An administrator will review it shortly.', 'success');
+        });
+
+        // ========== ADMIN LOGIN ==========
+        document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const password = document.getElementById('adminPassword').value;
+
+            if (password === ADMIN_PASSWORD) {
+                isAdminLoggedIn = true;
+                sessionStorage.setItem('adminLoggedIn', 'true');
+                document.getElementById('adminPassword').value = '';
+                showSection('adminDashboard');
+            } else {
+                showAlert('loginAlert', 'Incorrect password. Please try again.', 'error');
+            }
+        });
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            sessionStorage.removeItem('adminLoggedIn');
+            document.getElementById('adminNavBtn').textContent = 'Admin Login';
+            showSection('booking');
+        }
+
+        // ========== ADMIN DASHBOARD ==========
+        function renderAdminDashboard() {
+            const total = appointments.length;
+            const pending = appointments.filter(a => a.status === 'Pending').length;
+            const confirmed = appointments.filter(a => a.status === 'Confirmed').length;
+            
+            const todayStr = new Date().toISOString().split('T')[0];
+            const todayCount = appointments.filter(a => a.date === todayStr).length;
+
+            document.getElementById('statTotal').textContent = total;
+            document.getElementById('statPending').textContent = pending;
+            document.getElementById('statConfirmed').textContent = confirmed;
+            document.getElementById('statToday').textContent = todayCount;
+
+            const list = document.getElementById('adminAppointmentList');
+
+            if (appointments.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <p style="font-size:40px;">📭</p>
+                        <p><strong>No appointments yet</strong></p>
+                        <p>New bookings will appear here.</p>
+                    </div>`;
+                return;
+            }
+
+            // Newest first
+            const sorted = [...appointments].sort((a, b) => b.id - a.id);
+
+            list.innerHTML = sorted.map(app => `
+                <div class="appointment-item">
+                    <div>
+                        <h3>${app.fullName}</h3>
+                        <div class="appointment-meta">
+                            <strong>${app.department}</strong> • ${app.date} at ${app.time}<br>
+                            ${app.email} • ${app.phone}<br>
+                            <em>${app.purpose}</em>
+                        </div>
+                        <span class="status-badge status-${app.status.toLowerCase()}">${app.status}</span>
+                    </div>
+                    <div class="action-btns">
+                        ${app.status === 'Pending' ? 
+                            `<button class="btn btn-success" style="padding:7px 14px; font-size:13px;" 
+                                onclick="confirmAppointment(${app.id})">Confirm</button>` : ''}
+                        <button class="btn btn-danger" onclick="deleteAppointment(${app.id})">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function confirmAppointment(id) {
+            appointments = appointments.map(a => 
+                a.id === id ? {...a, status: 'Confirmed'} : a
+            );
+            localStorage.setItem('officeAppointments', JSON.stringify(appointments));
+            renderAdminDashboard();
+        }
+
+        function deleteAppointment(id) {
+            if (confirm('Are you sure you want to delete this appointment?')) {
+                appointments = appointments.filter(a => a.id !== id);
+                localStorage.setItem('officeAppointments', JSON.stringify(appointments));
+                renderAdminDashboard();
+            }
+        }
+
+        // ========== HELPERS ==========
+        function showAlert(elementId, message, type) {
+            const el = document.getElementById(elementId);
+            el.textContent = message;
+            el.className = `alert alert-${type}`;
+            el.style.display = 'block';
+            setTimeout(() => {
+                el.style.display = 'none';
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
