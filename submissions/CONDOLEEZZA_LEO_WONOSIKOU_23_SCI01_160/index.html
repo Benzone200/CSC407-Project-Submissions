@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreelanceHub - Service Marketplace</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .top-header {
+            background: var(--primary);
+            color: white;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #a5b4fc;
+        }
+
+        .nav-btns {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1.5px solid rgba(255,255,255,0.25);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.05);
+            padding: 28px;
+            border: 1px solid var(--border);
+        }
+
+        .card-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .card-subtitle {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        /* Forms */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        @media (max-width: 700px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 4px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: 14px;
+            background: #f8fafc;
+            transition: all 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-size: 14.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-block {
+            width: 100%;
+            margin-top: 12px;
+        }
+
+        .btn-success {
+            background: var(--success);
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            padding: 7px 14px;
+            font-size: 13px;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-outline:hover {
+            background: #f1f5f9;
+        }
+
+        /* Service Cards Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        }
+
+        .service-category {
+            display: inline-block;
+            background: #e0e7ff;
+            color: #4338ca;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        .service-card h3 {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .service-card p {
+            font-size: 13.5px;
+            color: var(--muted);
+            line-height: 1.5;
+            flex-grow: 1;
+            margin-bottom: 14px;
+        }
+
+        .service-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+            padding-top: 12px;
+        }
+
+        .service-price {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 16px;
+        }
+
+        .service-freelancer {
+            color: var(--muted);
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        @media (max-width: 800px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 14px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .stat-card .number {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-card .label {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .stat-card.pending .number { color: var(--warning); }
+        .stat-card.approved .number { color: var(--success); }
+        .stat-card.requests .number { color: var(--accent); }
+
+        /* List items */
+        .item-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-height: 520px;
+            overflow-y: auto;
+        }
+
+        .list-item {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 12px;
+            align-items: start;
+        }
+
+        .list-item h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .list-meta {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .status-approved {
+            background: #d1fae5;
+            color: #059669;
+        }
+
+        .status-rejected {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .action-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--muted);
+        }
+
+        /* Login */
+        .login-wrapper {
+            max-width: 420px;
+            margin: 50px auto;
+        }
+
+        .login-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+            color: white;
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1.5px solid var(--border);
+            background: white;
+            cursor: pointer;
+            font-size: 13.5px;
+            font-weight: 500;
+        }
+
+        .tab-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <div class="top-header">
+        <div class="header-inner">
+            <div class="logo">Freelance<span>Hub</span></div>
+            <div class="nav-btns">
+                <button class="nav-btn active" onclick="showSection('browse')">Browse Services</button>
+                <button class="nav-btn" onclick="showSection('postService')">Post a Service</button>
+                <button class="nav-btn" onclick="showSection('requestService')">Request Service</button>
+                <button class="nav-btn" id="adminNavBtn" onclick="showSection('adminLogin')">Admin</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- ========== BROWSE SERVICES ========== -->
+        <div id="browseSection" class="section active">
+            <div style="margin-bottom: 24px;">
+                <h2 class="card-title">Available Services</h2>
+                <p class="card-subtitle">Browse freelancers offering their skills and services</p>
+            </div>
+
+            <div id="servicesContainer" class="services-grid">
+                <!-- Filled by JS -->
+            </div>
+        </div>
+
+        <!-- ========== POST A SERVICE ========== -->
+        <div id="postServiceSection" class="section">
+            <div class="card" style="max-width: 720px; margin: 0 auto;">
+                <h2 class="card-title">Post a Service</h2>
+                <p class="card-subtitle">Offer your skills to potential clients</p>
+
+                <div id="postAlert" class="alert"></div>
+
+                <form id="postServiceForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Your Full Name *</label>
+                            <input type="text" id="freelancerName" required placeholder="Enter your name">
+                        </div>
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" id="freelancerEmail" required placeholder="you@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Category *</label>
+                            <select id="serviceCategory" required>
+                                <option value="">-- Select Category --</option>
+                                <option value="Web Development">Web Development</option>
+                                <option value="Graphic Design">Graphic Design</option>
+                                <option value="Content Writing">Content Writing</option>
+                                <option value="Digital Marketing">Digital Marketing</option>
+                                <option value="Video Editing">Video Editing</option>
+                                <option value="Programming">Programming</option>
+                                <option value="UI/UX Design">UI/UX Design</option>
+                                <option value="Data Entry">Data Entry</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Price (₦) *</label>
+                            <input type="number" id="servicePrice" required min="1000" placeholder="e.g. 25000">
+                        </div>
+                        <div class="form-group full">
+                            <label>Service Title *</label>
+                            <input type="text" id="serviceTitle" required placeholder="e.g. I will design a modern website">
+                        </div>
+                        <div class="form-group full">
+                            <label>Description *</label>
+                            <textarea id="serviceDescription" required placeholder="Describe what you offer, your experience, and delivery time..."></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-block">Publish Service</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ========== REQUEST A SERVICE ========== -->
+        <div id="requestServiceSection" class="section">
+            <div class="card" style="max-width: 720px; margin: 0 auto;">
+                <h2 class="card-title">Request a Service</h2>
+                <p class="card-subtitle">Tell us what you need and freelancers can respond</p>
+
+                <div id="requestAlert" class="alert"></div>
+
+                <form id="requestServiceForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Your Full Name *</label>
+                            <input type="text" id="clientName" required placeholder="Enter your name">
+                        </div>
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" id="clientEmail" required placeholder="you@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone *</label>
+                            <input type="tel" id="clientPhone" required placeholder="08012345678">
+                        </div>
+                        <div class="form-group">
+                            <label>Category Needed *</label>
+                            <select id="requestCategory" required>
+                                <option value="">-- Select Category --</option>
+                                <option value="Web Development">Web Development</option>
+                                <option value="Graphic Design">Graphic Design</option>
+                                <option value="Content Writing">Content Writing</option>
+                                <option value="Digital Marketing">Digital Marketing</option>
+                                <option value="Video Editing">Video Editing</option>
+                                <option value="Programming">Programming</option>
+                                <option value="UI/UX Design">UI/UX Design</option>
+                                <option value="Data Entry">Data Entry</option>
+                            </select>
+                        </div>
+                        <div class="form-group full">
+                            <label>Budget (₦) *</label>
+                            <input type="number" id="requestBudget" required min="1000" placeholder="Your budget">
+                        </div>
+                        <div class="form-group full">
+                            <label>Project Description *</label>
+                            <textarea id="requestDescription" required placeholder="Describe the work you need done..."></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-block">Submit Request</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ========== ADMIN LOGIN ========== -->
+        <div id="adminLoginSection" class="section">
+            <div class="login-wrapper">
+                <div class="card">
+                    <div class="login-icon">🔐</div>
+                    <h2 class="card-title" style="text-align:center;">Admin Access</h2>
+                    <p class="card-subtitle" style="text-align:center;">Enter the administrator password</p>
+
+                    <div id="loginAlert" class="alert"></div>
+
+                    <form id="adminLoginForm">
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="adminPassword" required placeholder="Enter admin password">
+                        </div>
+                        <button type="submit" class="btn btn-block">Login to Dashboard</button>
+                    </form>
+                    <p style="text-align:center; margin-top:18px; font-size:13px; color:var(--muted);">
+                        Default password: <strong>admin123</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== ADMIN DASHBOARD ========== -->
+        <div id="adminDashboardSection" class="section">
+            <div class="admin-header">
+                <div>
+                    <h2 class="card-title" style="margin-bottom:4px;">Admin Dashboard</h2>
+                    <p style="color:var(--muted); font-size:14px;">Manage services and client requests</p>
+                </div>
+                <button class="btn btn-outline" onclick="logoutAdmin()">Logout</button>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number" id="statServices">0</div>
+                    <div class="label">Total Services</div>
+                </div>
+                <div class="stat-card pending">
+                    <div class="number" id="statPendingServices">0</div>
+                    <div class="label">Pending Services</div>
+                </div>
+                <div class="stat-card requests">
+                    <div class="number" id="statRequests">0</div>
+                    <div class="label">Client Requests</div>
+                </div>
+                <div class="stat-card approved">
+                    <div class="number" id="statApproved">0</div>
+                    <div class="label">Approved Services</div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchAdminTab('services')">Services</button>
+                <button class="tab-btn" onclick="switchAdminTab('requests')">Client Requests</button>
+            </div>
+
+            <!-- Services Tab -->
+            <div id="adminServicesTab" class="card">
+                <h3 style="font-size:17px; margin-bottom:18px;">All Posted Services</h3>
+                <div class="item-list" id="adminServicesList"></div>
+            </div>
+
+            <!-- Requests Tab -->
+            <div id="adminRequestsTab" class="card" style="display:none;">
+                <h3 style="font-size:17px; margin-bottom:18px;">All Client Requests</h3>
+                <div class="item-list" id="adminRequestsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        FreelanceHub &copy; 2025 | Academic Project – Freelance Service Marketplace
+    </footer>
+
+    <script>
+        // ========== CONFIG ==========
+        const ADMIN_PASSWORD = "admin123";
+
+        // ========== STATE ==========
+        let services = JSON.parse(localStorage.getItem('freelanceServices')) || [];
+        let requests = JSON.parse(localStorage.getItem('freelanceRequests')) || [];
+        let isAdminLoggedIn = sessionStorage.getItem('adminLoggedIn') === 'true';
+
+        // ========== INIT ==========
+        document.addEventListener('DOMContentLoaded', () => {
+            renderServices();
+            if (isAdminLoggedIn) {
+                showSection('adminDashboard');
+            }
+        });
+
+        // ========== SECTION SWITCHING ==========
+        function showSection(section) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+            if (section === 'browse') {
+                document.getElementById('browseSection').classList.add('active');
+                document.querySelectorAll('.nav-btn')[0].classList.add('active');
+                renderServices();
+            } 
+            else if (section === 'postService') {
+                document.getElementById('postServiceSection').classList.add('active');
+                document.querySelectorAll('.nav-btn')[1].classList.add('active');
+            } 
+            else if (section === 'requestService') {
+                document.getElementById('requestServiceSection').classList.add('active');
+                document.querySelectorAll('.nav-btn')[2].classList.add('active');
+            } 
+            else if (section === 'adminLogin') {
+                if (isAdminLoggedIn) {
+                    showSection('adminDashboard');
+                    return;
+                }
+                document.getElementById('adminLoginSection').classList.add('active');
+                document.getElementById('adminNavBtn').classList.add('active');
+            } 
+            else if (section === 'adminDashboard') {
+                if (!isAdminLoggedIn) {
+                    showSection('adminLogin');
+                    return;
+                }
+                document.getElementById('adminDashboardSection').classList.add('active');
+                document.getElementById('adminNavBtn').classList.add('active');
+                document.getElementById('adminNavBtn').textContent = 'Dashboard';
+                renderAdminDashboard();
+            }
+        }
+
+        // ========== RENDER PUBLIC SERVICES ==========
+        function renderServices() {
+            const container = document.getElementById('servicesContainer');
+            const approved = services.filter(s => s.status === 'Approved');
+
+            if (approved.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <p style="font-size:40px;">🛠️</p>
+                        <p><strong>No services available yet</strong></p>
+                        <p>Be the first to post a service!</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = approved.map(s => `
+                <div class="service-card">
+                    <span class="service-category">${s.category}</span>
+                    <h3>${s.title}</h3>
+                    <p>${s.description.substring(0, 110)}${s.description.length > 110 ? '...' : ''}</p>
+                    <div class="service-meta">
+                        <span class="service-price">₦${Number(s.price).toLocaleString()}</span>
+                        <span class="service-freelancer">${s.freelancerName}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ========== POST SERVICE ==========
+        document.getElementById('postServiceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const service = {
+                id: Date.now(),
+                freelancerName: document.getElementById('freelancerName').value.trim(),
+                email: document.getElementById('freelancerEmail').value.trim(),
+                category: document.getElementById('serviceCategory').value,
+                price: document.getElementById('servicePrice').value,
+                title: document.getElementById('serviceTitle').value.trim(),
+                description: document.getElementById('serviceDescription').value.trim(),
+                status: 'Pending',
+                createdAt: new Date().toISOString()
+            };
+
+            services.push(service);
+            localStorage.setItem('freelanceServices', JSON.stringify(services));
+
+            this.reset();
+            showAlert('postAlert', 'Service submitted successfully! Waiting for admin approval.', 'success');
+        });
+
+        // ========== REQUEST SERVICE ==========
+        document.getElementById('requestServiceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const request = {
+                id: Date.now(),
+                clientName: document.getElementById('clientName').value.trim(),
+                email: document.getElementById('clientEmail').value.trim(),
+                phone: document.getElementById('clientPhone').value.trim(),
+                category: document.getElementById('requestCategory').value,
+                budget: document.getElementById('requestBudget').value,
+                description: document.getElementById('requestDescription').value.trim(),
+                status: 'Pending',
+                createdAt: new Date().toISOString()
+            };
+
+            requests.push(request);
+            localStorage.setItem('freelanceRequests', JSON.stringify(requests));
+
+            this.reset();
+            showAlert('requestAlert', 'Your request has been submitted successfully!', 'success');
+        });
+
+        // ========== ADMIN LOGIN ==========
+        document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const password = document.getElementById('adminPassword').value;
+
+            if (password === ADMIN_PASSWORD) {
+                isAdminLoggedIn = true;
+                sessionStorage.setItem('adminLoggedIn', 'true');
+                document.getElementById('adminPassword').value = '';
+                showSection('adminDashboard');
+            } else {
+                showAlert('loginAlert', 'Incorrect password. Please try again.', 'error');
+            }
+        });
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            sessionStorage.removeItem('adminLoggedIn');
+            document.getElementById('adminNavBtn').textContent = 'Admin';
+            showSection('browse');
+        }
+
+        // ========== ADMIN DASHBOARD ==========
+        function renderAdminDashboard() {
+            document.getElementById('statServices').textContent = services.length;
+            document.getElementById('statPendingServices').textContent = services.filter(s => s.status === 'Pending').length;
+            document.getElementById('statRequests').textContent = requests.length;
+            document.getElementById('statApproved').textContent = services.filter(s => s.status === 'Approved').length;
+
+            renderAdminServices();
+            renderAdminRequests();
+        }
+
+        function switchAdminTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            if (tab === 'services') {
+                document.querySelectorAll('.tab-btn')[0].classList.add('active');
+                document.getElementById('adminServicesTab').style.display = 'block';
+                document.getElementById('adminRequestsTab').style.display = 'none';
+            } else {
+                document.querySelectorAll('.tab-btn')[1].classList.add('active');
+                document.getElementById('adminServicesTab').style.display = 'none';
+                document.getElementById('adminRequestsTab').style.display = 'block';
+            }
+        }
+
+        function renderAdminServices() {
+            const list = document.getElementById('adminServicesList');
+            if (services.length === 0) {
+                list.innerHTML = `<div class="empty-state"><p>No services posted yet.</p></div>`;
+                return;
+            }
+
+            const sorted = [...services].sort((a, b) => b.id - a.id);
+            list.innerHTML = sorted.map(s => `
+                <div class="list-item">
+                    <div>
+                        <h3>${s.title}</h3>
+                        <div class="list-meta">
+                            <strong>${s.category}</strong> • ₦${Number(s.price).toLocaleString()}<br>
+                            By: ${s.freelancerName} (${s.email})<br>
+                            ${s.description.substring(0, 100)}${s.description.length > 100 ? '...' : ''}
+                        </div>
+                        <span class="status-badge status-${s.status.toLowerCase()}">${s.status}</span>
+                    </div>
+                    <div class="action-btns">
+                        ${s.status === 'Pending' ? `
+                            <button class="btn btn-success" style="padding:7px 14px; font-size:13px;" 
+                                onclick="updateServiceStatus(${s.id}, 'Approved')">Approve</button>
+                            <button class="btn btn-danger" onclick="updateServiceStatus(${s.id}, 'Rejected')">Reject</button>
+                        ` : ''}
+                        <button class="btn btn-danger" onclick="deleteService(${s.id})">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderAdminRequests() {
+            const list = document.getElementById('adminRequestsList');
+            if (requests.length === 0) {
+                list.innerHTML = `<div class="empty-state"><p>No client requests yet.</p></div>`;
+                return;
+            }
+
+            const sorted = [...requests].sort((a, b) => b.id - a.id);
+            list.innerHTML = sorted.map(r => `
+                <div class="list-item">
+                    <div>
+                        <h3>${r.clientName}</h3>
+                        <div class="list-meta">
+                            <strong>${r.category}</strong> • Budget: ₦${Number(r.budget).toLocaleString()}<br>
+                            ${r.email} • ${r.phone}<br>
+                            ${r.description}
+                        </div>
+                        <span class="status-badge status-pending">Pending</span>
+                    </div>
+                    <div class="action-btns">
+                        <button class="btn btn-danger" onclick="deleteRequest(${r.id})">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateServiceStatus(id, status) {
+            services = services.map(s => s.id === id ? {...s, status} : s);
+            localStorage.setItem('freelanceServices', JSON.stringify(services));
+            renderAdminDashboard();
+            renderServices();
+        }
+
+        function deleteService(id) {
+            if (confirm('Delete this service?')) {
+                services = services.filter(s => s.id !== id);
+                localStorage.setItem('freelanceServices', JSON.stringify(services));
+                renderAdminDashboard();
+                renderServices();
+            }
+        }
+
+        function deleteRequest(id) {
+            if (confirm('Delete this request?')) {
+                requests = requests.filter(r => r.id !== id);
+                localStorage.setItem('freelanceRequests', JSON.stringify(requests));
+                renderAdminDashboard();
+            }
+        }
+
+        // ========== HELPERS ==========
+        function showAlert(elementId, message, type) {
+            const el = document.getElementById(elementId);
+            el.textContent = message;
+            el.className = `alert alert-${type}`;
+            el.style.display = 'block';
+            setTimeout(() => el.style.display = 'none', 4000);
+        }
+    </script>
+</body>
+</html>
